@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WordForge — fuse two fragments into the word the clue wants</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div>
+      <h1>WordForge</h1>
+      <p class="tagline">Fuse two fragments into the word the clue wants.</p>
+    </div>
+    <button id="mute-button" type="button" aria-pressed="false">🔊 Sound on</button>
+  </header>
+
+  <div id="hud" class="hud" hidden>
+    <span id="round-label">Round 1 of 10</span>
+    <span id="score-label">Score 0</span>
+    <span id="lives-label" class="lives" aria-label="lives">♥♥♥</span>
+    <span id="streak-label" class="streak"></span>
+  </div>
+  <div id="timer" class="timer" role="progressbar" aria-label="time left in this round" aria-valuemin="0" aria-valuemax="25" aria-valuenow="25">
+    <div id="timer-fill"></div>
+  </div>
+
+  <main>
+    <section id="screen-title" class="screen">
+      <h2>How to play</h2>
+      <ol class="rules">
+        <li><strong>Read the clue.</strong> It describes one word — a real compound word like SUNFLOWER.</li>
+        <li><strong>Pick two fragments</strong> from the six tiles. Click them, or press keys 1–6.</li>
+        <li><strong>Forge them.</strong> Press Enter or the Forge button. If the two fragments fuse into the word the clue wants, you score and move on.</li>
+      </ol>
+      <p class="twist"><strong>The twist:</strong> most wrong pairs still make a real word — SUN + LIGHT makes SUNLIGHT — but a real word that is not the clue's word still costs a life. Only the word the clue wants counts.</p>
+      <ul class="details">
+        <li>10 rounds, 25 seconds a round, 3 lives.</li>
+        <li>Correct forge: 100 points, plus up to 50 for speed, plus 10 per word in your streak.</li>
+        <li>Stuck? The Hint button reveals one correct fragment for 25 points, once a round.</li>
+        <li>Wrong forge or time out: lose a life. Lose all 3 and the forge goes cold.</li>
+      </ul>
+      <p class="controls">Controls: click tiles or keys 1–6 to pick · Enter to forge · Backspace to clear picks · H for a hint · Space to start</p>
+      <button id="start-button" class="big-button" type="button">Start forging</button>
+      <p id="best-title" class="best"></p>
+    </section>
+
+    <section id="screen-play" class="screen" hidden>
+      <p class="clue-label">The clue is:</p>
+      <p id="clue-text" class="clue"></p>
+      <div id="tiles" class="tiles" role="group" aria-label="word fragments"></div>
+      <div class="actions">
+        <button id="forge-button" class="big-button" type="button">Forge!</button>
+        <button id="hint-button" type="button">Hint (−25)</button>
+        <button id="clear-button" type="button">Clear picks</button>
+      </div>
+      <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+      <p id="forged-list" class="forged">Forged: —</p>
+    </section>
+
+    <section id="screen-end" class="screen" hidden>
+      <h2 id="end-title">You forged them all!</h2>
+      <div id="end-stats" class="end-stats"></div>
+      <p id="end-best" class="best"></p>
+      <button id="again-button" class="big-button" type="button">Forge again</button>
+      <p class="controls">Press Space to play again.</p>
+    </section>
+  </main>
+  <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
